@@ -1,0 +1,16 @@
+import pdfplumber
+
+def extract_text_from_pdf(path):
+    pages = []
+
+    with pdfplumber.open(path) as pdf:
+        for i, page in enumerate(pdf.pages):
+            text = page.extract_text()
+
+            if text:
+                pages.append({
+                    "page": i,
+                    "text": text
+                })
+
+    return pages
